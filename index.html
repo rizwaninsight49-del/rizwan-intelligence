@@ -25,6 +25,11 @@
 input{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-top:10px}
 .big{font-size:26px;font-weight:800;color:#0A1931}
 .chip{display:inline-block;background:#EFEFEF;padding:8px 14px;border-radius:20px;margin:5px 5px 0 0;font-size:13px}
+/* PHONE LOGIN MODAL */
+.login-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10000;align-items:center;justify-content:center;padding:20px}
+.login-modal.open{display:flex}
+.login-card{background:white;width:100%;max-width:360px;border-radius:20px;padding:22px;text-align:center}
+.login-card input{text-align:center}
 </style>
 </head>
 <body>
@@ -65,13 +70,13 @@ input{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-to
 
 <div id="p-settings" class="page">
 <div class="big">Settings ⚙️</div>
-<div class="card" style="display:flex;gap:14px;align-items:center"><div class="dp">R</div><div><b style="font-size:18px">Rizwan</b><br><span style="color:#C5A253;font-weight:bold">⭐ Premium Member</span><br><small>rizwan@gmail.com</small></div></div>
+<div class="card" style="display:flex;gap:14px;align-items:center"><div class="dp">R</div><div><b style="font-size:18px" id="profileName">Rizwan</b><br><span style="color:#C5A253;font-weight:bold">⭐ Premium Member</span><br><small id="profilePhone">Login nahi hua</small></div></div>
 <div class="card">👤 <b>My Profile</b></div>
 <div class="card">🔔 <b>Notifications</b></div>
 <div class="card">🔒 <b>Privacy & Security</b></div>
 <div class="card">🌙 <b>Dark Mode</b></div>
 <div class="card">❓ <b>Help & Support</b></div>
-<div class="card" style="color:red"><b>🚪 Logout</b></div>
+<div class="card" style="color:red" onclick="logoutPhone()"><b>🚪 Logout</b></div>
 </div>
 
 <div class="nav">
@@ -82,6 +87,22 @@ input{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-to
 <div id="n-settings" onclick="show('settings')">⚙️<br>Settings</div>
 </div>
 
+<!-- PHONE LOGIN BUTTON + MODAL -->
+<button id="loginBtn" onclick="openLogin()" style="position:fixed;top:10px;right:10px;z-index:9999;background:#FFD700;color:black;border:none;padding:10px 15px;border-radius:20px;font-weight:bold;">Login</button>
+
+<div id="loginModal" class="login-modal">
+<div class="login-card">
+<h3 style="color:#0A1931;margin:0;">Login with Phone 📱</h3>
+<p id="loginMsg" style="color:#555;">Apna number likho</p>
+<input id="phoneInput" type="tel" placeholder="+923075767045" value="+923075767045">
+<button id="sendOtpBtn" class="btn gold" style="margin-top:12px;">Send OTP</button>
+<input id="otpInput" type="text" placeholder="OTP - 111111" style="display:none;">
+<button id="verifyOtpBtn" class="btn" style="display:none;margin-top:12px;background:green;">Verify OTP</button>
+<button onclick="closeLogin()" class="btn" style="margin-top:12px;background:#eee;color:#000;">Band karo</button>
+<div id="recaptcha"></div>
+</div>
+</div>
+
 <script>
 function show(p){
 document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));
@@ -90,7 +111,10 @@ document.getElementById('p-'+p).classList.add('on');
 document.getElementById('n-'+p).classList.add('on');
 window.scrollTo(0,0);
 }
+function openLogin(){ document.getElementById("loginModal").classList.add("open"); }
+function closeLogin(){ document.getElementById("loginModal").classList.remove("open"); }
 </script>
+
 <!-- FIREBASE START -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -108,14 +132,41 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 console.log("Firebase Connected - Rizwan Intelligence");
+
+// PHONE LOGIN LOGIC
+window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha', {size:'invisible'});
+
+auth.onAuthStateChanged(function(user){
+  if(user){
+    document.getElementById("loginBtn").innerText = "Hi, " + user.phoneNumber;
+    document.getElementById("profilePhone").innerText = user.phoneNumber;
+    document.getElementById("profileName").innerText = "Rizwan - Logged In";
+    closeLogin();
+  }
+});
+
+document.getElementById("sendOtpBtn").onclick = function(){
+  var phone = document.getElementById("phoneInput").value;
+  auth.signInWithPhoneNumber(phone, window.recaptchaVerifier).then(function(result){
+    window.confirmationResult = result;
+    document.getElementById("loginMsg").innerText = "OTP bhej diya! 111111 likho";
+    document.getElementById("otpInput").style.display = "block";
+    document.getElementById("verifyOtpBtn").style.display = "block";
+  }).catch(function(e){ alert(e.message); });
+};
+
+document.getElementById("verifyOtpBtn").onclick = function(){
+  var code = document.getElementById("otpInput").value;
+  window.confirmationResult.confirm(code).then(function(result){
+    alert("Login ho gaya! " + result.user.phoneNumber);
+    location.reload();
+  }).catch(function(e){ alert(e.message); });
+};
+
+function logoutPhone(){
+  auth.signOut().then(function(){ location.reload(); });
+}
 </script>
-<!-- FIREBASE END --><!-- LOGIN BUTTON -->
-<button id="loginBtn" onclick="loginWithGoogle()" style="position:fixed;top:10px;right:10px;z-index:9999;background:#FFD700;color:black;border:none;padding:10px 15px;border-radius:20px;font-weight:bold;">Login with Google</button>
-<script>
-function loginWithGoogle(){
-  var provider = new firebase.auth.GoogleAuthProvider();
- auth.signInWithPopup(provider).then((result)=>{
-  document.getElementById("loginBtn").innerText = "Hi, " + result.user.displayName.split(" ")[0];
-}).catch((e)=>{ alert(e.message); });
-  </script></body>
+<!-- FIREBASE END -->
+</body>
 </html>
