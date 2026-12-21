@@ -115,12 +115,11 @@ console.log("Firebase Connected - Rizwan Intelligence");
 function loginWithGoogle(){
   var provider = new firebase.auth.GoogleAuthProvider();
   auth.signInWithRedirect(provider);
-}
-auth.getRedirectResult().then((result)=>{
-  if(result.user){
-    alert("Welcome " + result.user.displayName);
-    document.getElementById("loginBtn").innerText = "Hi, " + result.user.displayName.split(" ")[0];
+}auth.onAuthStateChanged((user)=>{
+  if(user){
+    document.getElementById("loginBtn").innerText = "Hi, " + user.displayName.split(" ")[0];
   }
-}).catch((e)=>{ alert(e.message); });
+});
+auth.getRedirectResult().catch((e)=>{ alert(e.message); });
   </script></body>
 </html>
