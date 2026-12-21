@@ -91,5 +91,23 @@ document.getElementById('n-'+p).classList.add('on');
 window.scrollTo(0,0);
 }
 </script>
-</body>
+<!-- FIREBASE START -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAYQtP9vaVrD5crJHkjkxj-sE4eUhQ0dgc",
+  authDomain: "rizwan-intelligence.firebaseapp.com",
+  projectId: "rizwan-intelligence",
+  storageBucket: "rizwan-intelligence.firebasestorage.app",
+  messagingSenderId: "171086156695",
+  appId: "1:171086156695:web:67903e1249238d2cfb6ad2"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+console.log("Firebase Connected - Rizwan Intelligence");
+</script>
+<!-- FIREBASE END --></body>
 </html>
