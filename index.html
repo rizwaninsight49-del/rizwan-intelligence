@@ -11,10 +11,10 @@
 .logo small{display:block;font-size:13px;letter-spacing:2px;color:#eee;border-bottom:1px solid #C5A253;padding-bottom:3px}
 .bell{font-size:22px}
 .search{margin:18px 16px;background:white;border-radius:30px;padding:13px 16px;color:#666;box-shadow:0 3px 15px #0002}
-.chat{display:flex;gap:14px;padding:16px 18px;border-bottom:1px solid #eee;align-items:center}
+.chat{display:flex;gap:14px;padding:16px 18px;border-bottom:1px solid #eee;align-items:center;cursor:pointer}
 .dp{width:56px;height:56px;border-radius:50%;background:#0A1931;color:#C5A253;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;flex-shrink:0}
-.msg{flex:1} .msg b{font-size:18px;color:#0A1931} .msg b span{color:#C5A253;font-size:14px;margin-left:5px} .msg p{margin:4px 0;color:#555;font-size:14px}
-.time{font-size:12px;color:#666;text-align:right} .badge{background:#C5A253;color:white;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:6px 0 0 auto;font-weight:bold}
+.msg{flex:1} .msg b{font-size:18px;color:#0A1931} .msg p{margin:4px 0;color:#555;font-size:14px}
+.time{font-size:12px;color:#666;text-align:right}
 .fab{position:fixed;right:18px;bottom:95px;width:58px;height:58px;border-radius:50%;background:#C5A253;color:white;font-size:26px;border:none}
 .nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 0 16px;border-top:1px solid #eee;text-align:center}
 .nav div{font-size:13px;color:#0A1931;cursor:pointer} .nav .on{color:#C5A253;font-weight:bold}
@@ -25,11 +25,12 @@
 input{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-top:10px}
 .big{font-size:26px;font-weight:800;color:#0A1931}
 .chip{display:inline-block;background:#EFEFEF;padding:8px 14px;border-radius:20px;margin:5px 5px 0 0;font-size:13px}
-/* PHONE LOGIN MODAL */
-.login-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:10000;align-items:center;justify-content:center;padding:20px}
+.login-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#0A1931;z-index:10000;align-items:center;justify-content:center;padding:20px}
 .login-modal.open{display:flex}
 .login-card{background:white;width:100%;max-width:360px;border-radius:20px;padding:22px;text-align:center}
-.login-card input{text-align:center}
+.msg-bubble{background:#F0F0F0;padding:10px 14px;border-radius:16px;margin:8px 0;max-width:85%}
+.msg-bubble.me{background:#0A1931;color:white;margin-left:auto}
+.chat-head{background:#0A1931;color:white;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center}
 </style>
 </head>
 <body>
@@ -37,17 +38,28 @@ input{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-to
 
 <div id="p-chats" class="page on" style="padding:0">
 <div class="search">🔍 Search chats...</div>
-<div class="chat"><div class="dp">A</div><div class="msg"><b>Ahmed</b><p>See you at 6, in sha Allah.</p></div><div class="time">10:24 AM<br><div class="badge">2</div></div></div>
-<div class="chat"><div class="dp">F</div><div class="msg"><b>Fatima</b><p>That file looks perfect, thank you!</p></div><div class="time">9:32 AM<br><div class="badge">1</div></div></div>
-<div class="chat"><div class="dp">👥</div><div class="msg"><b>Ali Group <span>4</span></b><p>Usman: Let's discuss the plan tomorrow</p></div><div class="time">Yesterday<br><div class="badge">3</div></div></div>
-<div class="chat"><div class="dp">U</div><div class="msg"><b>Usman</b><p>Sending the report now.</p></div><div class="time">Yesterday</div></div>
-<div class="chat"><div class="dp">A</div><div class="msg"><b>Ayesha</b><p>JazakAllah khair, got it!</p></div><div class="time">Mon</div></div>
-<button class="fab">✎</button>
+<div id="contactsView">
+<div style="padding:0 16px;display:flex;gap:8px;">
+<input id="newContactName" placeholder="نام لکھو" style="margin:0;">
+<input id="newContactPhone" placeholder="+923001234567" style="margin:0;">
+<button onclick="addContact()" style="background:#C5A253;color:white;border:none;padding:13px 16px;border-radius:25px;font-weight:bold;white-space:nowrap;">Add +</button>
+</div>
+<p style="padding:0 16px;color:#888;font-size:13px;">صرف وہ نمبر جو RI پر ہے، اسی کو میسج جائے گا۔</p>
+<div id="contactList"></div>
+</div>
+<div id="chatWindow" style="display:none;padding:16px;">
+<div class="chat-head"><b id="chatWithName">Ahmed</b><button onclick="backToContacts()" style="background:#C5A253;color:white;border:none;padding:8px 14px;border-radius:20px;">← Back</button></div>
+<div id="chatList" style="padding:10px 0;min-height:300px;"></div>
+<div style="display:flex;gap:8px;">
+<input id="chatInput" placeholder="Message لکھو..." style="margin:0;">
+<button onclick="sendMsg()" style="background:#C5A253;color:white;border:none;padding:13px 18px;border-radius:25px;font-weight:bold;">➤</button>
+</div>
+</div>
 </div>
 
 <div id="p-ri" class="page">
-<div class="big">Assalam-o-Alaikum 👋</div><p>I'm RI, your personal assistant.</p>
-<div class="card">💡 <b>RI Assistant</b><br><br>Assalam-o-Alaikum! Main aap ki kya madad kar sakta hun? Koi sawal poochien, ya neeche se koi option chunein.</div>
+<div class="big">السلام علیکم 👋</div><p>I'm RI, your personal assistant.</p>
+<div class="card">💡 <b>RI Assistant</b><br><br>السلام علیکم! میں آپ کی کیا مدد کر سکتا ہوں؟</div>
 <span class="chip">📝 Write a message</span><span class="chip">💡 Give me an idea</span><span class="chip">📖 Explain in Urdu</span>
 <input placeholder="Ask RI anything..."><br><br><button class="btn gold">Send to RI ➤</button>
 </div>
@@ -55,22 +67,22 @@ input{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-to
 <div id="p-games" class="page">
 <div class="big">Games 🎮</div>
 <div class="card" style="background:#0A1931;color:white;text-align:center"><div style="font-size:40px">🏆</div><b style="font-size:30px;color:#C5A253">1250 Points</b><br>Level 5 • Keep playing!</div>
-<div class="card"><b>🧩 Puzzle Game</b><p>Dimagh ki exercise</p><button class="btn">Play Now</button></div>
+<div class="card"><b>🧩 Puzzle Game</b><p>دماغ کی ورزش</p><button class="btn">Play Now</button></div>
 <div class="card"><b>🧠 Quiz Game</b><p>General Knowledge Quiz</p><button class="btn">Play Now</button></div>
-<div class="card"><b>🎯 Number Game</b><p>Number guess karo</p><button class="btn">Play Now</button></div>
+<div class="card"><b>🎯 Number Game</b><p>Number guess کرو</p><button class="btn">Play Now</button></div>
 </div>
 
 <div id="p-business" class="page">
 <div class="big">Business 💼</div>
 <div class="card" style="background:#0A1931;color:white"><b style="font-size:20px">Rizwan Store</b><br>Your trusted shop<br><br><button class="btn gold">Visit Store</button></div>
-<div class="card"><b>🛍️ New Product</b><p>Product ka naam aur price yahan aaye ga</p><button class="btn">Add Product +</button></div>
-<div class="card"><b>📦 My Orders</b><p>Abhi koi order nahi hai</p></div>
+<div class="card"><b>🛍️ New Product</b><p>Product کا نام اور price یہاں آئے گا</p><button class="btn">Add Product +</button></div>
+<div class="card"><b>📦 My Orders</b><p>ابھی کوئی order نہیں ہے</p></div>
 <div class="card"><b>💰 Today Earning</b><p><b style="font-size:22px">Rs. 0</b></p></div>
 </div>
 
 <div id="p-settings" class="page">
 <div class="big">Settings ⚙️</div>
-<div class="card" style="display:flex;gap:14px;align-items:center"><div class="dp">R</div><div><b style="font-size:18px" id="profileName">Rizwan</b><br><span style="color:#C5A253;font-weight:bold">⭐ Premium Member</span><br><small id="profilePhone">Login nahi hua</small></div></div>
+<div class="card" style="display:flex;gap:14px;align-items:center"><div class="dp">R</div><div><b style="font-size:18px" id="profileName">Rizwan</b><br><span style="color:#C5A253;font-weight:bold">⭐ Premium Member</span><br><small id="profilePhone">Login نہیں ہوا</small></div></div>
 <div class="card">👤 <b>My Profile</b></div>
 <div class="card">🔔 <b>Notifications</b></div>
 <div class="card">🔒 <b>Privacy & Security</b></div>
@@ -87,18 +99,24 @@ input{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-to
 <div id="n-settings" onclick="show('settings')">⚙️<br>Settings</div>
 </div>
 
-<!-- PHONE LOGIN BUTTON + MODAL -->
 <button id="loginBtn" onclick="openLogin()" style="position:fixed;top:10px;right:10px;z-index:9999;background:#FFD700;color:black;border:none;padding:10px 15px;border-radius:20px;font-weight:bold;">Login</button>
 
+<!-- 1. LOGIN SCREEN - WHATSAPP JESI -->
 <div id="loginModal" class="login-modal">
 <div class="login-card">
-<h3 style="color:#0A1931;margin:0;">Login with Phone 📱</h3>
-<p id="loginMsg" style="color:#555;">Apna number likho</p>
+<div style="font-size:50px;">R<i style="color:#C5A253;">I</i></div>
+<h3 style="color:#0A1931;margin:5px 0;">Rizwan Intelligence</h3>
+<p id="loginMsg" style="color:#555;">اپنا موبائل نمبر لکھو</p>
 <input id="phoneInput" type="tel" placeholder="+923075767045" value="+923075767045">
 <button id="sendOtpBtn" class="btn gold" style="margin-top:12px;">Send OTP</button>
 <input id="otpInput" type="text" placeholder="OTP - 111111" style="display:none;">
 <button id="verifyOtpBtn" class="btn" style="display:none;margin-top:12px;background:green;">Verify OTP</button>
-<button onclick="closeLogin()" class="btn" style="margin-top:12px;background:#eee;color:#000;">Band karo</button>
+<!-- 2. PROFILE BANANA -->
+<div id="profileBox" style="display:none;">
+<p style="color:#555;">اپنا نام لکھو - اکاؤنٹ بن جائے گا</p>
+<input id="profileNameInput" placeholder="اپنا نام لکھو - Rizwan">
+<button onclick="saveProfile()" class="btn" style="margin-top:12px;">Account Banao ➤</button>
+</div>
 <div id="recaptcha"></div>
 </div>
 </div>
@@ -115,7 +133,6 @@ function openLogin(){ document.getElementById("loginModal").classList.add("open"
 function closeLogin(){ document.getElementById("loginModal").classList.remove("open"); }
 </script>
 
-<!-- FIREBASE START -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -131,42 +148,125 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
-console.log("Firebase Connected - Rizwan Intelligence");
+let currentUser = null;
+let currentChatWith = null;
+let currentChatId = null;
 
-// PHONE LOGIN LOGIC
 window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha', {size:'invisible'});
 
 auth.onAuthStateChanged(function(user){
   if(user){
-    document.getElementById("loginBtn").innerText = "Hi, " + user.phoneNumber;
-    document.getElementById("profilePhone").innerText = user.phoneNumber;
-    document.getElementById("profileName").innerText = "Rizwan - Logged In";
-    closeLogin();
+    currentUser = user;
+    // Kya is ka profile pehle se bana hua hai?
+    db.collection("users").doc(user.phoneNumber).get().then(function(doc){
+      if(doc.exists){
+        document.getElementById("loginBtn").innerText = "Hi, " + doc.data().name;
+        document.getElementById("profileName").innerText = doc.data().name;
+        document.getElementById("profilePhone").innerText = user.phoneNumber;
+        closeLogin();
+        loadContacts();
+      } else {
+        // Naya user hai - pehle naam mangoo
+        openLogin();
+        document.getElementById("phoneInput").style.display = "none";
+        document.getElementById("sendOtpBtn").style.display = "none";
+        document.getElementById("otpInput").style.display = "none";
+        document.getElementById("verifyOtpBtn").style.display = "none";
+        document.getElementById("loginMsg").innerText = "Welcome! Apna naam likh kar account banao";
+        document.getElementById("profileBox").style.display = "block";
+      }
+    });
+  } else {
+    openLogin();
   }
 });
+
+function saveProfile(){
+  var name = document.getElementById("profileNameInput").value;
+  if(!name){ alert("Naam likho"); return; }
+  db.collection("users").doc(currentUser.phoneNumber).set({phone:currentUser.phoneNumber, name:name, time:Date.now()}).then(function(){
+    alert("Account ban gaya! Welcome " + name);
+    location.reload();
+  });
+}
 
 document.getElementById("sendOtpBtn").onclick = function(){
   var phone = document.getElementById("phoneInput").value;
   auth.signInWithPhoneNumber(phone, window.recaptchaVerifier).then(function(result){
     window.confirmationResult = result;
-    document.getElementById("loginMsg").innerText = "OTP bhej diya! 111111 likho";
+    document.getElementById("loginMsg").innerText = "OTP bhej diya!";
     document.getElementById("otpInput").style.display = "block";
     document.getElementById("verifyOtpBtn").style.display = "block";
   }).catch(function(e){ alert(e.message); });
 };
-
 document.getElementById("verifyOtpBtn").onclick = function(){
   var code = document.getElementById("otpInput").value;
-  window.confirmationResult.confirm(code).then(function(result){
-    alert("Login ho gaya! " + result.user.phoneNumber);
-    location.reload();
-  }).catch(function(e){ alert(e.message); });
+  window.confirmationResult.confirm(code).then(function(){ location.reload(); }).catch(function(e){ alert(e.message); });
 };
+function logoutPhone(){ auth.signOut().then(function(){ location.reload(); }); }
 
-function logoutPhone(){
-  auth.signOut().then(function(){ location.reload(); });
+// 3. CONTACT CHECK - RI PAR HAI YA NAHI
+function addContact(){
+  if(!currentUser){ alert("Pehle Login karo!"); openLogin(); return; }
+  var name = document.getElementById("newContactName").value;
+  var phone = document.getElementById("newContactPhone").value;
+  if(!name || !phone){ alert("Naam aur number dono likho"); return; }
+  // Pehle check karo ye number RI par hai ya nahi
+  db.collection("users").doc(phone).get().then(function(doc){
+    if(!doc.exists){
+      alert("Ye number RI par nahi hai! Us ko pehle RI par account banana hoga, tab hi message jaye ga.");
+      return;
+    }
+    db.collection("contacts").add({owner:currentUser.phoneNumber, name:name, phone:phone, time:Date.now()}).then(function(){
+      document.getElementById("newContactName").value = "";
+      document.getElementById("newContactPhone").value = "";
+      alert("Contact save ho gaya! Ab is ko message kar sakte ho.");
+    });
+  });
+}
+function loadContacts(){
+  db.collection("contacts").where("owner","==",currentUser.phoneNumber).onSnapshot(function(snap){
+    var html = "";
+    snap.forEach(function(doc){
+      var c = doc.data();
+      html += '<div class="chat" onclick="openChat(\''+c.phone+'\',\''+c.name+'\')"><div class="dp">'+c.name.charAt(0)+'</div><div class="msg"><b>'+c.name+'</b><p>'+c.phone+'</p></div><div class="time">›</div></div>';
+    });
+    if(html==="") html = "<p style='text-align:center;color:#888;padding:20px;'>Koi contact nahi. Upar se number save karo.</p>";
+    document.getElementById("contactList").innerHTML = html;
+  });
+}
+function getChatId(a,b){ return [a,b].sort().join("_"); }
+function openChat(phone,name){
+  currentChatWith = phone;
+  currentChatId = getChatId(currentUser.phoneNumber, phone);
+  document.getElementById("contactsView").style.display = "none";
+  document.getElementById("chatWindow").style.display = "block";
+  document.getElementById("chatWithName").innerText = name + " - " + phone;
+  db.collection("privateMessages").where("chatId","==",currentChatId).orderBy("time","asc").onSnapshot(function(snap){
+    var html = "";
+    snap.forEach(function(doc){
+      var m = doc.data();
+      var isMe = m.sender === currentUser.phoneNumber;
+      html += '<div class="msg-bubble '+(isMe?'me':'')+'">'+m.text+'<br><small>'+new Date(m.time).toLocaleTimeString()+'</small></div>';
+    });
+    if(html==="") html = "<p style='text-align:center;color:#888;'>Koi message nahi, pehla message bhejo!</p>";
+    document.getElementById("chatList").innerHTML = html;
+  });
+}
+function backToContacts(){
+  document.getElementById("chatWindow").style.display = "none";
+  document.getElementById("contactsView").style.display = "block";
+}
+function sendMsg(){
+  if(!currentUser){ alert("Pehle Login karo!"); openLogin(); return; }
+  if(!currentChatId){ alert("Pehle kisi contact par dabao"); return; }
+  var txt = document.getElementById("chatInput").value;
+  if(!txt) return;
+  // Sirf usi ek number ko jaye ga, chatId me sirf 2 number hain
+  db.collection("privateMessages").add({chatId:currentChatId, sender:currentUser.phoneNumber, receiver:currentChatWith, text:txt, time:Date.now()}).then(function(){
+    document.getElementById("chatInput").value = "";
+  });
 }
 </script>
-<!-- FIREBASE END -->
 </body>
 </html>
