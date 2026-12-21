@@ -109,5 +109,15 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 console.log("Firebase Connected - Rizwan Intelligence");
 </script>
-<!-- FIREBASE END --></body>
+<!-- FIREBASE END --><!-- LOGIN BUTTON -->
+<button id="loginBtn" onclick="loginWithGoogle()" style="position:fixed;top:10px;right:10px;z-index:9999;background:#FFD700;color:black;border:none;padding:10px 15px;border-radius:20px;font-weight:bold;">Login with Google</button>
+<script>
+function loginWithGoogle(){
+  var provider = new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(provider).then((result)=>{
+    alert("Welcome " + result.user.displayName);
+    document.getElementById("loginBtn").innerText = "Hi, " + result.user.displayName.split(" ")[0];
+  }).catch((e)=>{ alert(e.message); });
+}
+</script></body>
 </html>
