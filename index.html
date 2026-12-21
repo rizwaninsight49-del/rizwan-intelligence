@@ -7,35 +7,89 @@
 *{box-sizing:border-box} body{margin:0;font-family:Arial;background:white;padding-bottom:110px}
 .header{background:#0A1931;color:white;padding:18px 20px 22px;border-radius:0 0 22px 22px;display:flex;justify-content:space-between;align-items:center}
 .logo{display:flex;gap:10px;align-items:center}
-.ri{font-size:34px;font-weight:900;line-height:1} .ri i{color:#C5A253;font-style:normal}
+.ri{font-size:34px;font-weight:900} .ri i{color:#C5A253;font-style:normal}
 .logo small{display:block;font-size:13px;letter-spacing:2px;color:#eee;border-bottom:1px solid #C5A253;padding-bottom:3px}
 .bell{font-size:22px}
-.search{margin:18px 16px;background:white;border-radius:30px;padding:13px 16px;color:#666;box-shadow:0 3px 15px #0002;display:flex;gap:10px}
+.search{margin:18px 16px;background:white;border-radius:30px;padding:13px 16px;color:#666;box-shadow:0 3px 15px #0002}
 .chat{display:flex;gap:14px;padding:16px 18px;border-bottom:1px solid #eee;align-items:center}
 .dp{width:56px;height:56px;border-radius:50%;background:#0A1931;color:#C5A253;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;flex-shrink:0}
 .msg{flex:1} .msg b{font-size:18px;color:#0A1931} .msg b span{color:#C5A253;font-size:14px;margin-left:5px} .msg p{margin:4px 0;color:#555;font-size:14px}
 .time{font-size:12px;color:#666;text-align:right} .badge{background:#C5A253;color:white;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:6px 0 0 auto;font-weight:bold}
-.fab{position:fixed;right:18px;bottom:95px;width:58px;height:58px;border-radius:50%;background:#C5A253;color:white;font-size:26px;border:none;box-shadow:0 5px 15px #0003}
+.fab{position:fixed;right:18px;bottom:95px;width:58px;height:58px;border-radius:50%;background:#C5A253;color:white;font-size:26px;border:none}
 .nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 0 16px;border-top:1px solid #eee;text-align:center}
-.nav div{font-size:13px;color:#0A1931} .nav .on{color:#C5A253;font-weight:bold}
+.nav div{font-size:13px;color:#0A1931;cursor:pointer} .nav .on{color:#C5A253;font-weight:bold}
+.page{display:none;padding:16px} .page.on{display:block}
+.card{background:#F8F8F8;border-radius:16px;padding:16px;margin:12px 0}
+.btn{background:#0A1931;color:white;border:none;padding:12px 18px;border-radius:25px;width:100%;font-size:15px}
+.gold{background:#C5A253}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-top:10px}
+.big{font-size:26px;font-weight:800;color:#0A1931}
+.chip{display:inline-block;background:#EFEFEF;padding:8px 14px;border-radius:20px;margin:5px 5px 0 0;font-size:13px}
 </style>
 </head>
 <body>
-<div class="header">
-<div class="logo"><div class="ri">R<i>I</i></div><div><b style="font-size:24px">RI</b><small>Rizwan Intelligence</small></div></div>
-<div class="bell">🔔 ⋮</div>
-</div>
+<div class="header"><div class="logo"><div class="ri">R<i>I</i></div><div><b style="font-size:24px">RI</b><small>Rizwan Intelligence</small></div></div><div class="bell">🔔 ⋮</div></div>
 
+<div id="p-chats" class="page on" style="padding:0">
 <div class="search">🔍 Search chats...</div>
-
 <div class="chat"><div class="dp">A</div><div class="msg"><b>Ahmed</b><p>See you at 6, in sha Allah.</p></div><div class="time">10:24 AM<br><div class="badge">2</div></div></div>
 <div class="chat"><div class="dp">F</div><div class="msg"><b>Fatima</b><p>That file looks perfect, thank you!</p></div><div class="time">9:32 AM<br><div class="badge">1</div></div></div>
 <div class="chat"><div class="dp">👥</div><div class="msg"><b>Ali Group <span>4</span></b><p>Usman: Let's discuss the plan tomorrow</p></div><div class="time">Yesterday<br><div class="badge">3</div></div></div>
 <div class="chat"><div class="dp">U</div><div class="msg"><b>Usman</b><p>Sending the report now.</p></div><div class="time">Yesterday</div></div>
 <div class="chat"><div class="dp">A</div><div class="msg"><b>Ayesha</b><p>JazakAllah khair, got it!</p></div><div class="time">Mon</div></div>
-
 <button class="fab">✎</button>
+</div>
 
-<div class="nav"><div class="on">💬<br>Chats</div><div>RI<br>RI</div><div>🎮<br>Games</div><div>💼<br>Business</div><div>⚙️<br>Settings</div></div>
+<div id="p-ri" class="page">
+<div class="big">Assalam-o-Alaikum 👋</div><p>I'm RI, your personal assistant.</p>
+<div class="card">💡 <b>RI Assistant</b><br><br>Assalam-o-Alaikum! Main aap ki kya madad kar sakta hun? Koi sawal poochien, ya neeche se koi option chunein.</div>
+<span class="chip">📝 Write a message</span><span class="chip">💡 Give me an idea</span><span class="chip">📖 Explain in Urdu</span>
+<input placeholder="Ask RI anything..."><br><br><button class="btn gold">Send to RI ➤</button>
+</div>
+
+<div id="p-games" class="page">
+<div class="big">Games 🎮</div>
+<div class="card" style="background:#0A1931;color:white;text-align:center"><div style="font-size:40px">🏆</div><b style="font-size:30px;color:#C5A253">1250 Points</b><br>Level 5 • Keep playing!</div>
+<div class="card"><b>🧩 Puzzle Game</b><p>Dimagh ki exercise</p><button class="btn">Play Now</button></div>
+<div class="card"><b>🧠 Quiz Game</b><p>General Knowledge Quiz</p><button class="btn">Play Now</button></div>
+<div class="card"><b>🎯 Number Game</b><p>Number guess karo</p><button class="btn">Play Now</button></div>
+</div>
+
+<div id="p-business" class="page">
+<div class="big">Business 💼</div>
+<div class="card" style="background:#0A1931;color:white"><b style="font-size:20px">Rizwan Store</b><br>Your trusted shop<br><br><button class="btn gold">Visit Store</button></div>
+<div class="card"><b>🛍️ New Product</b><p>Product ka naam aur price yahan aaye ga</p><button class="btn">Add Product +</button></div>
+<div class="card"><b>📦 My Orders</b><p>Abhi koi order nahi hai</p></div>
+<div class="card"><b>💰 Today Earning</b><p><b style="font-size:22px">Rs. 0</b></p></div>
+</div>
+
+<div id="p-settings" class="page">
+<div class="big">Settings ⚙️</div>
+<div class="card" style="display:flex;gap:14px;align-items:center"><div class="dp">R</div><div><b style="font-size:18px">Rizwan</b><br><span style="color:#C5A253;font-weight:bold">⭐ Premium Member</span><br><small>rizwan@gmail.com</small></div></div>
+<div class="card">👤 <b>My Profile</b></div>
+<div class="card">🔔 <b>Notifications</b></div>
+<div class="card">🔒 <b>Privacy & Security</b></div>
+<div class="card">🌙 <b>Dark Mode</b></div>
+<div class="card">❓ <b>Help & Support</b></div>
+<div class="card" style="color:red"><b>🚪 Logout</b></div>
+</div>
+
+<div class="nav">
+<div id="n-chats" class="on" onclick="show('chats')">💬<br>Chats</div>
+<div id="n-ri" onclick="show('ri')">RI<br>RI</div>
+<div id="n-games" onclick="show('games')">🎮<br>Games</div>
+<div id="n-business" onclick="show('business')">💼<br>Business</div>
+<div id="n-settings" onclick="show('settings')">⚙️<br>Settings</div>
+</div>
+
+<script>
+function show(p){
+document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));
+document.querySelectorAll('.nav div').forEach(e=>e.classList.remove('on'));
+document.getElementById('p-'+p).classList.add('on');
+document.getElementById('n-'+p).classList.add('on');
+window.scrollTo(0,0);
+}
+</script>
 </body>
 </html>
