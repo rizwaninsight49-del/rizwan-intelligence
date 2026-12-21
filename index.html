@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
 :root{--main:#0A1931;--gold:#C5A253;--bg:white}
-*{box-sizing:border-box} body{margin:0;font-family:Arial;background:var(--bg);padding-bottom:80px;font-size:16px}
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:var(--bg);padding-bottom:80px;font-size:16px;background-size:cover;background-position:center}
 .header{background:var(--main);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:26px;font-weight:900} .logo i{color:var(--gold);font-style:normal}
 .icons{display:flex;gap:18px;font-size:22px;align-items:center}
@@ -13,7 +13,7 @@
 .menu-box{display:none;position:absolute;right:0;top:32px;background:white;color:#111;border-radius:12px;box-shadow:0 5px 25px #0004;width:220px;z-index:9999;overflow:hidden}
 .menu-box div{padding:13px 16px;border-bottom:1px solid #eee;cursor:pointer;font-size:14px}
 .search{margin:14px 16px;background:#F0F2F5;border-radius:25px;padding:12px 16px;color:#666}
-.chat{display:flex;gap:13px;padding:13px 16px;border-bottom:1px solid #f0f0f0;align-items:center;cursor:pointer}
+.chat{display:flex;gap:13px;padding:13px 16px;border-bottom:1px solid #f0f0f0;align-items:center;cursor:pointer;background:white}
 .dp{width:52px;height:52px;border-radius:50%;background:var(--main);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;flex-shrink:0;overflow:hidden}
 .dp img{width:100%;height:100%;object-fit:cover}
 .msg{flex:1;min-width:0} .msg b{font-size:17px;color:#111} .msg p{margin:3px 0;color:#666;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -26,6 +26,7 @@
 .btn{background:var(--main);color:white;border:none;padding:13px 18px;border-radius:25px;width:100%;font-size:15px}
 .gold{background:var(--gold)}
 input{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-top:10px}
+input[type=range]{padding:0}
 .big{font-size:24px;font-weight:800;color:var(--main)}
 .login-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--main);z-index:10000;align-items:center;justify-content:center;padding:20px}
 .login-modal.open{display:flex}
@@ -39,9 +40,10 @@ input{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-to
 .set-item{display:flex;gap:14px;padding:15px 16px;border-bottom:1px solid #f0f0f0;align-items:center;cursor:pointer}
 .set-item b{font-size:16px} .set-item small{color:#888}
 .call-box{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--main);color:white;z-index:30000;text-align:center;padding-top:100px}
-.opt{padding:14px;border:1px solid #eee;border-radius:14px;margin-top:10px;cursor:pointer}
-.opt.on{border:2px solid var(--gold);background:#FFF8E1}
+.opt{padding:13px;border-bottom:1px solid #f0f0f0;cursor:pointer;display:flex;justify-content:space-between}
+.opt.on{background:#FFF8E1;font-weight:bold}
 .subpage{display:none} .subpage.on{display:block}
+.theme-box{height:60px;border-radius:14px;margin-top:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold}
 </style>
 </head>
 <body>
@@ -76,7 +78,6 @@ input{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-to
 <div id="p-games" class="page"><div class="pad"><div class="big">Games 🎮</div><div class="card" style="background:var(--main);color:white;text-align:center"><b style="font-size:28px;color:var(--gold)">1250 Points</b><br>Level 5</div><div class="card"><b>🧩 Puzzle Game</b><button class="btn">Play Now</button></div><div class="card"><b>🧠 Quiz Game</b><button class="btn">Play Now</button></div></div></div>
 <div id="p-business" class="page"><div class="pad"><div class="big">Business 💼</div><div class="card" style="background:var(--main);color:white"><b>Rizwan Store</b><br><br><button class="btn gold">Visit Store</button></div><div class="card"><b>🛍️ Catalog</b><button class="btn">Add Product +</button></div></div></div>
 
-<!-- SETTINGS MAIN -->
 <div id="p-settings" class="page">
 <div id="settingsMain">
 <div style="padding:20px;text-align:center;background:#F8F8F8;"><div class="dp" id="myDP" style="width:100px;height:100px;margin:0 auto;font-size:42px;">R</div><h2 id="profileName" style="margin:10px 0 2px;">Rizwan</h2><p id="profileUsername" style="color:#888;margin:0;">@rizwan</p><small id="profilePhone" style="color:#888;">Not logged in</small><br><small id="profileAbout" style="color:#555;"></small></div>
@@ -86,16 +87,14 @@ input{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-to
 <div class="set-item" onclick="openBlocked()"><span>🚫</span><div><b>Blocked Contacts</b><br><small id="blockedCount">0 blocked</small></div><span style="margin-left:auto;">›</span></div>
 <div class="set-item" onclick="openLang()"><span>🌐</span><div><b data-t="language">Language</b><br><small id="curLang">Roman Urdu</small></div><span style="margin-left:auto;">›</span></div>
 <div class="set-item" onclick="openTheme()"><span>🎨</span><div><b data-t="theme">Theme</b><br><small id="curTheme">Navy + Gold</small></div><span style="margin-left:auto;">›</span></div>
-<div class="set-item" onclick="openFont()"><span>🔤</span><div><b data-t="font">Font Size</b><br><small id="curFont">Medium</small></div><span style="margin-left:auto;">›</span></div>
-<div class="set-item" onclick="alert('Help - rizwanintelligence@gmail.com')"><span>❓</span><div><b>Help & Support</b><br><small>Help Center</small></div><span style="margin-left:auto;">›</span></div>
+<div class="set-item" onclick="openFont()"><span>🔤</span><div><b data-t="font">Font Size</b><br><small id="curFont">Medium - 16px</small></div><span style="margin-left:auto;">›</span></div>
+<div class="set-item" onclick="alert('Help - rizwanintelligence@gmail.com')"><span>❓</span><div><b>Help & Support</b></div><span style="margin-left:auto;">›</span></div>
 <div class="set-item" onclick="deleteAccount()" style="color:red;"><span>🗑️</span><div><b>Delete My Account</b></div></div>
 <div class="set-item" onclick="logoutPhone()" style="color:red;"><span>🚪</span><div><b>Logout</b></div></div>
 </div>
-
-<!-- SUB PAGES -->
 <div id="profilePage" class="subpage pad"><button onclick="backSettings()">← Back</button><h2>My Profile</h2><input id="editName" placeholder="Name"><input id="editAbout" placeholder="About"><button class="btn gold" onclick="saveEditProfile()">Save Profile</button></div>
 <div id="privacyPage" class="subpage pad"><button onclick="backSettings()">← Back</button><h2>Privacy</h2><div class="opt" onclick="togglePrivacy(this,'Last Seen')">Last Seen - Everyone</div><div class="opt" onclick="togglePrivacy(this,'Online')">Online - Everyone</div><div class="opt" onclick="togglePrivacy(this,'Blue Tick')">Blue Tick - ON</div><div class="opt" onclick="togglePrivacy(this,'DP')">Profile Photo - Everyone</div></div>
-<div id="twoStepPage" class="subpage pad"><button onclick="backSettings()">← Back</button><h2>Two-Step Verification</h2><p>Extra PIN lagao, koi aur tumhara account nahi khol sakega.</p><input id="pinInput" placeholder="4 digit PIN likho"><button class="btn" onclick="savePIN()">Enable Two-Step</button><p id="pinStatus" style="color:green;"></p></div>
+<div id="twoStepPage" class="subpage pad"><button onclick="backSettings()">← Back</button><h2>Two-Step Verification</h2><input id="pinInput" placeholder="4 digit PIN likho"><button class="btn" onclick="savePIN()">Enable Two-Step</button><p id="pinStatus" style="color:green;"></p></div>
 <div id="blockedPage" class="subpage pad"><button onclick="backSettings()">← Back</button><h2>Blocked Contacts</h2><div id="blockedList"></div></div>
 </div>
 
@@ -109,19 +108,36 @@ input{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-to
 
 <button class="fab" onclick="openContacts()">+</button>
 
-<!-- CONTACTS -->
 <div id="contactsModal" class="modal"><div class="sheet">
 <div style="display:flex;justify-content:space-between;"><h3 style="margin:0;">Select Contact</h3><span onclick="closeContacts()" style="font-size:22px;cursor:pointer;">✕</span></div>
 <div onclick="openAddContact()" style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #eee;cursor:pointer;"><div class="dp" style="background:var(--gold);color:white;">+</div><div><b>New Contact</b><br><small style="color:#888;">Add new number</small></div></div>
-<div onclick="openChatSelf()" style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #eee;cursor:pointer;background:#FFF8E1;"><div class="dp" id="selfDP">R</div><div><b>Yourself (You)</b><br><small style="color:#888;">Message yourself</small></div></div>
+<div id="yourselfRow" onclick="openChatSelf()" style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #eee;cursor:pointer;background:#FFF8E1;"><div class="dp" id="selfDP">R</div><div><b>Yourself (You)</b><br><small style="color:#888;">Message yourself - Tap to open chat</small></div><span style="margin-left:auto;">›</span></div>
 <div id="modalContactList"></div>
 <div id="addContactBox" style="display:none;margin-top:14px;"><input id="newContactName" placeholder="Name likho"><input id="newContactPhone" placeholder="+923001234567"><button onclick="addContact()" class="btn gold" style="margin-top:10px;">Save Contact</button></div>
 </div></div>
 
-<!-- LANGUAGE / THEME / FONT MODALS -->
-<div id="langModal" class="modal"><div class="sheet"><h3>Select Language</h3><div class="opt" onclick="setLanguage('ur')">اردو - Urdu</div><div class="opt" onclick="setLanguage('roman')">Roman Urdu - Roman Urdu</div><div class="opt" onclick="setLanguage('en')">English - English</div><div class="opt" onclick="setLanguage('romanen')">Roman English - Roman English</div><br><button class="btn" onclick="closeAllModals()">Close</button></div></div>
-<div id="themeModal" class="modal"><div class="sheet"><h3>Select Theme</h3><div class="opt" onclick="setTheme('navy')">🌑 Navy + Gold</div><div class="opt" onclick="setTheme('green')">🟢 Green - WhatsApp jesa</div><div class="opt" onclick="setTheme('blue')">🔵 Blue</div><div class="opt" onclick="setTheme('dark')">⚫ Dark Black</div><br><button class="btn" onclick="closeAllModals()">Close</button></div></div>
-<div id="fontModal" class="modal"><div class="sheet"><h3>Font Size</h3><div class="opt" onclick="setFont('small')">Small</div><div class="opt" onclick="setFont('medium')">Medium</div><div class="opt" onclick="setFont('large')">Large</div><br><button class="btn" onclick="closeAllModals()">Close</button></div></div>
+<!-- LANGUAGE - WHATSAPP JESI 50+ LIST -->
+<div id="langModal" class="modal"><div class="sheet"><h3>🌐 Select Language - 50+ Languages</h3><input id="langSearch" placeholder="Search language..." oninput="filterLang(this.value)"><div id="langList" style="max-height:50vh;overflow:auto;"></div><br><button class="btn" onclick="closeAllModals()">Close</button></div></div>
+
+<!-- THEME - 5 THEME + GALLERY -->
+<div id="themeModal" class="modal"><div class="sheet"><h3>🎨 Select Theme</h3>
+<div class="theme-box" style="background:#0A1931;" onclick="setTheme('navy')">Navy + Gold - RI Original</div>
+<div class="theme-box" style="background:#075E54;" onclick="setTheme('green')">Green - WhatsApp jesa</div>
+<div class="theme-box" style="background:#1A56DB;" onclick="setTheme('blue')">Blue</div>
+<div class="theme-box" style="background:#111;" onclick="setTheme('dark')">Dark Black</div>
+<div class="theme-box" style="background:#EC4899;" onclick="setTheme('pink')">Pink</div>
+<div style="margin-top:14px;border:1px dashed #aaa;border-radius:14px;padding:14px;text-align:center;"><b>🖼️ Gallery se Theme</b><br><small>Apni photo se theme banao</small><br><input type="file" accept="image/*" onchange="setGalleryTheme(this)" style="margin-top:8px;"></div>
+<br><button class="btn" onclick="closeAllModals()">Close</button></div></div>
+
+<!-- FONT - SLIDER WALA -->
+<div id="fontModal" class="modal"><div class="sheet"><h3>🔤 Font Size - Slider</h3><p style="text-align:center;">Arrow ko ghumao - Font badal jayega</p>
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#888;"><span>Small</span><span>Medium</span><span>Large</span></div>
+<input type="range" id="fontSlider" min="12" max="22" value="16" oninput="setFontSlider(this.value)">
+<p style="text-align:center;font-size:20px;">A <span id="fontPreview" style="font-size:16px;">Preview - RI Rizwan Intelligence</span></p>
+<p style="text-align:center;color:#888;">Current: <b id="curFont2">16px - Medium</b></p>
+<br><button class="btn" onclick="closeAllModals()">Done</button></div></div>
+
+<div id="groupModal" class="modal"><div class="sheet"><h3>New Group</h3><input id="groupNameInput" placeholder="Group ka naam likho"><button class="btn gold" onclick="saveGroup()">Create Group</button><br><br><button class="btn" onclick="closeAllModals()">Close</button></div></div>
 
 <div id="callBox" class="call-box"><div class="dp" id="callDP" style="width:110px;height:110px;margin:0 auto;font-size:50px;">A</div><h2 id="callName">Ahmed</h2><p id="callStatus">Calling...</p><p id="callTimer">00:00</p><br><button onclick="endCall()" style="background:red;color:white;border:none;padding:16px 30px;border-radius:30px;font-size:18px;">📞 End Call</button></div>
 
@@ -136,27 +152,27 @@ input{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-to
 </div></div>
 
 <script>
-// LANGUAGE - POORA APPLY HOGA
-var langs={
- ur:{chats:"چیٹس",games:"گیمز",business:"کاروبار",settings:"سیٹنگز",search:"🔍 آر آئی سے پوچھو یا تلاش کرو",enc:"🔒 تمہارے میسج اینڈ ٹو اینڈ انکرپٹڈ ہیں",newchat:"نئی چیٹ",newgroup:"نیا گروپ",starred:"اسٹار والے میسج",readall:"سب پڑھے ہوئے",language:"زبان",theme:"تھیم",font:"فونٹ سائز",myprofile:"میری پروفائل"},
- roman:{chats:"Chats",games:"Games",business:"Business",settings:"Settings",search:"🔍 RI se poocho ya Search karo",enc:"🔒 Tumhare messages end-to-end encrypted hain",newchat:"New Chat",newgroup:"New Group",starred:"Starred Messages",readall:"Sab Read Karo",language:"Language",theme:"Theme",font:"Font Size",myprofile:"Meri Profile"},
- en:{chats:"Chats",games:"Games",business:"Business",settings:"Settings",search:"🔍 Ask RI or Search",enc:"🔒 Your messages are end-to-end encrypted",newchat:"New Chat",newgroup:"New Group",starred:"Starred Messages",readall:"Read All",language:"Language",theme:"Theme",font:"Font Size",myprofile:"My Profile"},
- romanen:{chats:"Chats",games:"Games",business:"Business",settings:"Settings",search:"🔍 RI se pucho ya Search karo",enc:"🔒 Aap ke messages end-to-end encrypted hain",newchat:"Nayi Chat",newgroup:"Naya Group",starred:"Starred Messages",readall:"Sab Parh Liya",language:"Zubaan",theme:"Theme",font:"Font Size",myprofile:"Meri Profile"}
+// 50+ LANGUAGES LIST
+var allLangs=["English","Urdu - اردو","Roman Urdu","Roman English","Hindi - हिन्दी","Punjabi - پنجابی","Pashto - پښتو","Sindhi - سنڌي","Balochi","Saraiki","Arabic - العربية","French - Français","German - Deutsch","Spanish - Español","Italian - Italiano","Portuguese - Português","Russian - Русский","Chinese - 中文","Japanese - 日本語","Korean - 한국어","Turkish - Türkçe","Persian - فارسی","Bengali - বাংলা","Tamil - தமிழ்","Telugu - తెలుగు","Marathi - मराठी","Gujarati - ગુજરાતી","Malayalam - മലയാളം","Kannada - ಕನ್ನಡ","Thai - ไทย","Vietnamese - Tiếng Việt","Indonesian - Bahasa Indonesia","Malay - Bahasa Melayu","Dutch - Nederlands","Swedish - Svenska","Norwegian - Norsk","Danish - Dansk","Finnish - Suomi","Polish - Polski","Czech - Čeština","Hungarian - Magyar","Greek - Ελληνικά","Hebrew - עברית","Ukrainian - Українська","Nepali - नेपाली","Sinhala - සිංහල","Burmese - မြန်မာ","Khmer - ខ្មែរ","Lao - ລາວ","Mongolian - Монгол","Swahili - Kiswahili","Amharic - አማርኛ","Somali - Soomaali"];
+var langTrans={
+ "Urdu - اردو":{chats:"چیٹس",games:"گیمز",business:"کاروبار",settings:"سیٹنگز",search:"🔍 آر آئی سے پوچھو یا تلاش کرو",enc:"🔒 تمہارے میسج اینڈ ٹو اینڈ انکرپٹڈ ہیں",newchat:"نئی چیٹ",newgroup:"نیا گروپ",starred:"اسٹار والے میسج",readall:"سب پڑھے ہوئے",language:"زبان",theme:"تھیم",font:"فونٹ سائز",myprofile:"میری پروفائل"},
+ "Roman Urdu":{chats:"Chats",games:"Games",business:"Business",settings:"Settings",search:"🔍 RI se poocho ya Search karo",enc:"🔒 Tumhare messages end-to-end encrypted hain",newchat:"New Chat",newgroup:"New Group",starred:"Starred Messages",readall:"Sab Read Karo",language:"Language",theme:"Theme",font:"Font Size",myprofile:"Meri Profile"},
+ "English":{chats:"Chats",games:"Games",business:"Business",settings:"Settings",search:"🔍 Ask RI or Search",enc:"🔒 Your messages are end-to-end encrypted",newchat:"New Chat",newgroup:"New Group",starred:"Starred Messages",readall:"Read All",language:"Language",theme:"Theme",font:"Font Size",myprofile:"My Profile"}
 };
-function setLanguage(l){localStorage.setItem("ri_lang",l);var d=langs[l];document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(d[k])el.innerText=d[k];});document.getElementById("curLang").innerText=l==="ur"?"Urdu":l==="roman"?"Roman Urdu":l==="en"?"English":"Roman English";closeAllModals();document.getElementById("menuBox").style.display="none";}
-function openLang(){document.getElementById("langModal").classList.add("open");document.getElementById("menuBox").style.display="none";}
-function setTheme(t){localStorage.setItem("ri_theme",t);var r=document.documentElement.style;if(t==="navy"){r.setProperty("--main","#0A1931");r.setProperty("--gold","#C5A253");document.getElementById("curTheme").innerText="Navy + Gold";}if(t==="green"){r.setProperty("--main","#075E54");r.setProperty("--gold","#25D366");document.getElementById("curTheme").innerText="Green";}if(t==="blue"){r.setProperty("--main","#1A56DB");r.setProperty("--gold","#60A5FA");document.getElementById("curTheme").innerText="Blue";}if(t==="dark"){r.setProperty("--main","#000000");r.setProperty("--gold","#C5A253");document.getElementById("curTheme").innerText="Dark";}closeAllModals();document.getElementById("menuBox").style.display="none";}
-function openTheme(){document.getElementById("themeModal").classList.add("open");document.getElementById("menuBox").style.display="none";}
-function setFont(s){localStorage.setItem("ri_font",s);document.body.style.fontSize=s==="small"?"13px":s==="large"?"19px":"16px";document.getElementById("curFont").innerText=s==="small"?"Small":s==="large"?"Large":"Medium";closeAllModals();document.getElementById("menuBox").style.display="none";}
-function openFont(){document.getElementById("fontModal").classList.add("open");document.getElementById("menuBox").style.display="none";}
-function closeAllModals(){document.querySelectorAll(".modal").forEach(function(m){m.classList.remove("open");});}
-function show(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));document.querySelectorAll('.nav div').forEach(e=>e.classList.remove('on'));document.getElementById('p-'+p).classList.add('on');document.getElementById('n-'+p).classList.add('on');document.getElementById("menuBox").style.display="none";if(p==="settings"){backSettings();}}
-function toggleMenu(){var m=document.getElementById("menuBox");m.style.display=m.style.display==="block"?"none":"block";}
-function openContacts(){document.getElementById("contactsModal").classList.add("open");document.getElementById("menuBox").style.display="none";}
-function closeContacts(){document.getElementById("contactsModal").classList.remove("open");}
-function openAddContact(){document.getElementById("addContactBox").style.display="block";}
-function createGroup(){var n=prompt("Group ka naam likho:");if(n)alert("Group '"+n+"' ban gaya! Ab is me member add karo.");}
-function showStarred(){alert("Starred Messages: Abhi koi message star nahi hai. Chat me message ko dabao aur Star karo.");}
-function markReadAll(){alert("Sab messages Read kar diye gaye!");}
-function openSub(id){document.getElementById("settingsMain").style.display="none";document.querySelectorAll(".subpage").forEach(e=>e.classList.remove("on"));document.getElementById(id).classList.add("on");}
-function backSettings(){document.getElementById("settingsMain").style.display="block";document.querySelectorAll(".s
+function renderLangList(filter){
+  var html="";allLangs.forEach(function(l){if(filter && l.toLowerCase().indexOf(filter.toLowerCase())===-1)return;var short=l.split(" - ")[0];html+='<div class="opt" onclick="setLanguageFull(\''+l+'\')"><span>'+l+'</span><span>›</span></div>';});
+  document.getElementById("langList").innerHTML=html;
+}
+function filterLang(v){renderLangList(v);}
+function setLanguageFull(l){
+  localStorage.setItem("ri_lang_full",l);document.getElementById("curLang").innerText=l;
+  var d=langTrans[l]||langTrans["English"];
+  document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(d[k])el.innerText=d[k];});
+  closeAllModals();document.getElementById("menuBox").style.display="none";
+  alert("Language badal gai: "+l);
+}
+function setLanguage(l){ // purana naam bhi chale
+  if(l==="ur")setLanguageFull("Urdu - اردو"); else if(l==="roman")setLanguageFull("Roman Urdu"); else if(l==="en")setLanguageFull("English"); else setLanguageFull("Roman English");
+}
+function openLang(){renderLangList("");document.getElementById("langModal").classList.add("open");document.getElementById("menuBox").style.display="none";}
+function setTheme(t){localStorage.setItem("ri_theme",t);var r=document.documentElement.style;document.body.style.backgroundImage="none";if(t==="navy"){r.setProperty("--main","#0A1931");r.setProperty("--gold","#C5A253");document.getEleme
