@@ -1,272 +1,222 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Rizwan Intelligence</title>
+<title>RI - Rizwan Intelligence</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:Arial;background:white;padding-bottom:110px}
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:white;padding-bottom:110px;font-size:16px}
+body.dark{background:#111;color:white} body.dark .card{background:#222;color:white}
 .header{background:#0A1931;color:white;padding:18px 20px 22px;border-radius:0 0 22px 22px;display:flex;justify-content:space-between;align-items:center}
 .logo{display:flex;gap:10px;align-items:center}
 .ri{font-size:34px;font-weight:900} .ri i{color:#C5A253;font-style:normal}
 .logo small{display:block;font-size:13px;letter-spacing:2px;color:#eee;border-bottom:1px solid #C5A253;padding-bottom:3px}
-.bell{font-size:22px}
-.search{margin:18px 16px;background:white;border-radius:30px;padding:13px 16px;color:#666;box-shadow:0 3px 15px #0002}
 .chat{display:flex;gap:14px;padding:16px 18px;border-bottom:1px solid #eee;align-items:center;cursor:pointer}
-.dp{width:56px;height:56px;border-radius:50%;background:#0A1931;color:#C5A253;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;flex-shrink:0}
+.dp{width:56px;height:56px;border-radius:50%;background:#0A1931;color:#C5A253;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;flex-shrink:0;overflow:hidden}
+.dp img{width:100%;height:100%;object-fit:cover}
 .msg{flex:1} .msg b{font-size:18px;color:#0A1931} .msg p{margin:4px 0;color:#555;font-size:14px}
-.time{font-size:12px;color:#666;text-align:right}
-.fab{position:fixed;right:18px;bottom:95px;width:58px;height:58px;border-radius:50%;background:#C5A253;color:white;font-size:26px;border:none}
-.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 0 16px;border-top:1px solid #eee;text-align:center}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 0 16px;border-top:1px solid #eee;text-align:center;z-index:100}
 .nav div{font-size:13px;color:#0A1931;cursor:pointer} .nav .on{color:#C5A253;font-weight:bold}
 .page{display:none;padding:16px} .page.on{display:block}
 .card{background:#F8F8F8;border-radius:16px;padding:16px;margin:12px 0}
 .btn{background:#0A1931;color:white;border:none;padding:12px 18px;border-radius:25px;width:100%;font-size:15px}
 .gold{background:#C5A253}
-input{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-top:10px}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:25px;margin-top:10px}
 .big{font-size:26px;font-weight:800;color:#0A1931}
 .chip{display:inline-block;background:#EFEFEF;padding:8px 14px;border-radius:20px;margin:5px 5px 0 0;font-size:13px}
 .login-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#0A1931;z-index:10000;align-items:center;justify-content:center;padding:20px}
 .login-modal.open{display:flex}
-.login-card{background:white;width:100%;max-width:360px;border-radius:20px;padding:22px;text-align:center}
+.login-card{background:white;width:100%;max-width:380px;border-radius:20px;padding:22px;text-align:center;max-height:90vh;overflow:auto}
 .msg-bubble{background:#F0F0F0;padding:10px 14px;border-radius:16px;margin:8px 0;max-width:85%}
 .msg-bubble.me{background:#0A1931;color:white;margin-left:auto}
 .chat-head{background:#0A1931;color:white;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center}
+.menu{position:relative}
+.menu-box{display:none;position:absolute;right:0;top:30px;background:white;color:black;border-radius:12px;box-shadow:0 5px 20px #0003;width:180px;z-index:9999;overflow:hidden}
+.menu-box div{padding:12px 14px;border-bottom:1px solid #eee;cursor:pointer;text-align:left}
+.call-box{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#0A1931;color:white;z-index:20000;text-align:center;padding-top:100px}
+.theme-blue .msg-bubble.me{background:#007BFF} .theme-green .msg-bubble.me{background:#25D366;color:black}
+.font-small{font-size:13px} .font-large{font-size:19px}
 </style>
 </head>
-<body>
-<div class="header"><div class="logo"><div class="ri">R<i>I</i></div><div><b style="font-size:24px">RI</b><small>Rizwan Intelligence</small></div></div><div class="bell">🔔 ⋮</div></div>
+<body id="mainBody">
+<div class="header">
+<div class="logo"><div class="ri">R<i>I</i></div><div><b style="font-size:24px">RI</b><small>Rizwan Intelligence</small></div></div>
+<div class="menu"><span onclick="toggleMenu()" style="font-size:26px;cursor:pointer;">⋮</span>
+<div id="menuBox" class="menu-box">
+<div onclick="setLang('en')">🌐 Language - English</div>
+<div onclick="setLang('ur')">🌐 Language - اردو</div>
+<div onclick="setLang('roman')">🌐 Language - Roman Urdu</div>
+<div onclick="setTheme('light')">🎨 Theme - Light</div>
+<div onclick="setTheme('dark')">🎨 Theme - Dark</div>
+<div onclick="setTheme('blue')">🎨 Theme - Blue</div>
+<div onclick="setTheme('green')">🎨 Theme - Green</div>
+<div onclick="setFont('small')">🔤 Font - Small</div>
+<div onclick="setFont('medium')">🔤 Font - Medium</div>
+<div onclick="setFont('large')">🔤 Font - Large</div>
+</div>
+</div>
+</div>
 
 <div id="p-chats" class="page on" style="padding:0">
-<div class="search">🔍 Search chats...</div>
+<div style="margin:18px 16px;background:white;border-radius:30px;padding:13px 16px;color:#666;box-shadow:0 3px 15px #0002;" data-i="search">🔍 Search chats...</div>
 <div id="contactsView">
 <div style="padding:0 16px;display:flex;gap:8px;">
-<input id="newContactName" placeholder="نام لکھو" style="margin:0;">
+<input id="newContactName" placeholder="Name" style="margin:0;">
 <input id="newContactPhone" placeholder="+923001234567" style="margin:0;">
-<button onclick="addContact()" style="background:#C5A253;color:white;border:none;padding:13px 16px;border-radius:25px;font-weight:bold;white-space:nowrap;">Add +</button>
+<button onclick="addContact()" style="background:#C5A253;color:white;border:none;padding:13px 16px;border-radius:25px;font-weight:bold;">Add +</button>
 </div>
-<p style="padding:0 16px;color:#888;font-size:13px;">صرف وہ نمبر جو RI پر ہے، اسی کو میسج جائے گا۔</p>
+<p style="padding:0 16px;color:#888;font-size:13px;" data-i="onlyRI">Only numbers on RI can be messaged.</p>
 <div id="contactList"></div>
 </div>
 <div id="chatWindow" style="display:none;padding:16px;">
-<div class="chat-head"><b id="chatWithName">Ahmed</b><button onclick="backToContacts()" style="background:#C5A253;color:white;border:none;padding:8px 14px;border-radius:20px;">← Back</button></div>
+<div class="chat-head"><div style="display:flex;gap:10px;align-items:center;"><div class="dp" id="chatDP">A</div><b id="chatWithName">Ahmed</b></div><div><button onclick="startVoiceCall()" style="background:#25D366;border:none;padding:8px 12px;border-radius:20px;">📞</button> <button onclick="backToContacts()" style="background:#C5A253;color:white;border:none;padding:8px 14px;border-radius:20px;">←</button></div></div>
 <div id="chatList" style="padding:10px 0;min-height:300px;"></div>
 <div style="display:flex;gap:8px;">
-<input id="chatInput" placeholder="Message لکھو..." style="margin:0;">
+<input id="chatInput" placeholder="Type a message..." style="margin:0;">
 <button onclick="sendMsg()" style="background:#C5A253;color:white;border:none;padding:13px 18px;border-radius:25px;font-weight:bold;">➤</button>
 </div>
 </div>
 </div>
 
-<div id="p-ri" class="page">
-<div class="big">السلام علیکم 👋</div><p>I'm RI, your personal assistant.</p>
-<div class="card">💡 <b>RI Assistant</b><br><br>السلام علیکم! میں آپ کی کیا مدد کر سکتا ہوں؟</div>
-<span class="chip">📝 Write a message</span><span class="chip">💡 Give me an idea</span><span class="chip">📖 Explain in Urdu</span>
-<input placeholder="Ask RI anything..."><br><br><button class="btn gold">Send to RI ➤</button>
-</div>
-
-<div id="p-games" class="page">
-<div class="big">Games 🎮</div>
-<div class="card" style="background:#0A1931;color:white;text-align:center"><div style="font-size:40px">🏆</div><b style="font-size:30px;color:#C5A253">1250 Points</b><br>Level 5 • Keep playing!</div>
-<div class="card"><b>🧩 Puzzle Game</b><p>دماغ کی ورزش</p><button class="btn">Play Now</button></div>
-<div class="card"><b>🧠 Quiz Game</b><p>General Knowledge Quiz</p><button class="btn">Play Now</button></div>
-<div class="card"><b>🎯 Number Game</b><p>Number guess کرو</p><button class="btn">Play Now</button></div>
-</div>
-
-<div id="p-business" class="page">
-<div class="big">Business 💼</div>
-<div class="card" style="background:#0A1931;color:white"><b style="font-size:20px">Rizwan Store</b><br>Your trusted shop<br><br><button class="btn gold">Visit Store</button></div>
-<div class="card"><b>🛍️ New Product</b><p>Product کا نام اور price یہاں آئے گا</p><button class="btn">Add Product +</button></div>
-<div class="card"><b>📦 My Orders</b><p>ابھی کوئی order نہیں ہے</p></div>
-<div class="card"><b>💰 Today Earning</b><p><b style="font-size:22px">Rs. 0</b></p></div>
-</div>
-
-<div id="p-settings" class="page">
-<div class="big">Settings ⚙️</div>
-<div class="card" style="display:flex;gap:14px;align-items:center"><div class="dp">R</div><div><b style="font-size:18px" id="profileName">Rizwan</b><br><span style="color:#C5A253;font-weight:bold">⭐ Premium Member</span><br><small id="profilePhone">Login نہیں ہوا</small></div></div>
-<div class="card">👤 <b>My Profile</b></div>
-<div class="card">🔔 <b>Notifications</b></div>
-<div class="card">🔒 <b>Privacy & Security</b></div>
-<div class="card">🌙 <b>Dark Mode</b></div>
-<div class="card">❓ <b>Help & Support</b></div>
-<div class="card" style="color:red" onclick="logoutPhone()"><b>🚪 Logout</b></div>
+<div id="p-ri" class="page"><div class="big">Assalam-o-Alaikum 👋</div><p>I'm RI, your personal assistant.</p><div class="card">💡 <b>RI Assistant</b><br><br>How can I help you?</div><input placeholder="Ask RI anything..."><br><br><button class="btn gold">Send to RI ➤</button></div>
+<div id="p-games" class="page"><div class="big">Games 🎮</div><div class="card" style="background:#0A1931;color:white;text-align:center"><b style="font-size:30px;color:#C5A253">1250 Points</b><br>Level 5</div><div class="card"><b>🧩 Puzzle Game</b><button class="btn">Play Now</button></div><div class="card"><b>🧠 Quiz Game</b><button class="btn">Play Now</button></div></div>
+<div id="p-business" class="page"><div class="big">Business 💼</div><div class="card" style="background:#0A1931;color:white"><b>Rizwan Store</b><br><br><button class="btn gold">Visit Store</button></div><div class="card"><b>🛍️ New Product</b><button class="btn">Add Product +</button></div><div class="card"><b>📦 My Orders</b><p>No orders yet</p></div></div>
+<div id="p-settings" class="page"><div class="big" data-i="settings">Settings ⚙️</div>
+<div class="card" style="display:flex;gap:14px;align-items:center"><div class="dp" id="myDP">R</div><div><b id="profileName">Rizwan</b><br><span style="color:#C5A253;font-weight:bold">⭐ Premium Member</span><br><small id="profilePhone">Not logged in</small><br><small id="profileAbout"></small></div></div>
+<div class="card" onclick="openLogin()">👤 <b data-i="profile">My Profile</b></div>
+<div class="card" onclick="toggleMenu()">🌐 <b>Language / Theme / Font</b> - 3 Dot Menu</div>
+<div class="card" style="color:red" onclick="logoutPhone()"><b data-i="logout">🚪 Logout</b></div>
 </div>
 
 <div class="nav">
-<div id="n-chats" class="on" onclick="show('chats')">💬<br>Chats</div>
+<div id="n-chats" class="on" onclick="show('chats')">💬<br><span data-i="chats">Chats</span></div>
 <div id="n-ri" onclick="show('ri')">RI<br>RI</div>
-<div id="n-games" onclick="show('games')">🎮<br>Games</div>
-<div id="n-business" onclick="show('business')">💼<br>Business</div>
-<div id="n-settings" onclick="show('settings')">⚙️<br>Settings</div>
+<div id="n-games" onclick="show('games')">🎮<br><span data-i="games">Games</span></div>
+<div id="n-business" onclick="show('business')">💼<br><span data-i="business">Business</span></div>
+<div id="n-settings" onclick="show('settings')">⚙️<br><span data-i="settings">Settings</span></div>
 </div>
 
-<button id="loginBtn" onclick="openLogin()" style="position:fixed;top:10px;right:10px;z-index:9999;background:#FFD700;color:black;border:none;padding:10px 15px;border-radius:20px;font-weight:bold;">Login</button>
+<!-- VOICE CALL SCREEN -->
+<div id="callBox" class="call-box">
+<div class="dp" id="callDP" style="width:110px;height:110px;margin:0 auto;font-size:50px;">A</div>
+<h2 id="callName">Ahmed</h2><p id="callStatus">Calling...</p><p id="callTimer">00:00</p>
+<br><button onclick="endCall()" style="background:red;color:white;border:none;padding:16px 30px;border-radius:30px;font-size:18px;">📞 End Call</button>
+</div>
 
-<!-- 1. LOGIN SCREEN - WHATSAPP JESI -->
+<!-- LOGIN / SIGNUP - STEP BY STEP -->
 <div id="loginModal" class="login-modal">
 <div class="login-card">
 <div style="font-size:50px;">R<i style="color:#C5A253;">I</i></div>
 <h3 style="color:#0A1931;margin:5px 0;">Rizwan Intelligence</h3>
-<p id="loginMsg" style="color:#555;">اپنا موبائل نمبر لکھو</p>
-<input id="phoneInput" type="tel" placeholder="+923075767045" value="+923075767045">
-<button id="sendOtpBtn" class="btn gold" style="margin-top:12px;">Send OTP</button>
-<input id="otpInput" type="text" placeholder="OTP - 111111" style="display:none;">
-<button id="verifyOtpBtn" class="btn" style="display:none;margin-top:12px;background:green;">Verify OTP</button>
-<!-- 2. PROFILE BANANA -->
-<div id="profileBox" style="display:none;">
-<p style="color:#555;">اپنا نام لکھو - اکاؤنٹ بن جائے گا</p>
-<input id="profileNameInput" placeholder="اپنا نام لکھو - Rizwan">
-<button onclick="saveProfile()" class="btn" style="margin-top:12px;">Account Banao ➤</button>
-</div>
+
+<!-- STEP 1: PHONE -->
+<div id="step1"><p id="loginMsg">Enter your mobile number</p><input id="phoneInput" type="tel" placeholder="+923075767045" value="+923075767045"><button id="sendOtpBtn" class="btn gold" style="margin-top:12px;">Send Verification Code</button></div>
+<!-- STEP 2: OTP -->
+<div id="step2" style="display:none;"><p>Enter verification code - Different for every account</p><input id="otpInput" type="text" placeholder="OTP - 111111"><button id="verifyOtpBtn" class="btn" style="margin-top:12px;background:green;">Verify Code</button></div>
+<!-- STEP 3: NAME -->
+<div id="step3" style="display:none;"><p>Write your name</p><input id="profileNameInput" placeholder="Your Name - Rizwan"><button onclick="goStep4()" class="btn gold" style="margin-top:12px;">Next ➤</button></div>
+<!-- STEP 4: DP -->
+<div id="step4" style="display:none;"><p>Select your DP from Gallery</p><div class="dp" id="dpPreview" style="width:100px;height:100px;margin:10px auto;font-size:40px;">R</div><input type="file" id="dpInput" accept="image/*" onchange="previewDP(this)"><button onclick="goStep5()" class="btn gold" style="margin-top:12px;">Next ➤</button></div>
+<!-- STEP 5: ABOUT -->
+<div id="step5" style="display:none;"><p>Write About - What do you want to show?</p><input id="aboutInput" placeholder="About - Available, Busy..."><button onclick="saveProfile()" class="btn" style="margin-top:12px;">Create Account ➤</button></div>
 <div id="recaptcha"></div>
 </div>
 </div>
 
 <script>
-function show(p){
-document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));
-document.querySelectorAll('.nav div').forEach(e=>e.classList.remove('on'));
-document.getElementById('p-'+p).classList.add('on');
-document.getElementById('n-'+p).classList.add('on');
-window.scrollTo(0,0);
-}
-function openLogin(){ document.getElementById("loginModal").classList.add("open"); }
-function closeLogin(){ document.getElementById("loginModal").classList.remove("open"); }
+function show(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));document.querySelectorAll('.nav div').forEach(e=>e.classList.remove('on'));document.getElementById('p-'+p).classList.add('on');document.getElementById('n-'+p).classList.add('on');}
+function openLogin(){document.getElementById("loginModal").classList.add("open");}
+function closeLogin(){document.getElementById("loginModal").classList.remove("open");}
+function toggleMenu(){var m=document.getElementById("menuBox");m.style.display=m.style.display==="block"?"none":"block";}
+function setTheme(t){document.body.className="";if(t==="dark")document.body.classList.add("dark");if(t==="blue")document.body.classList.add("theme-blue");if(t==="green")document.body.classList.add("theme-green");localStorage.setItem("ri_theme",t);toggleMenu();}
+function setFont(f){document.body.classList.remove("font-small","font-large");if(f==="small")document.body.classList.add("font-small");if(f==="large")document.body.classList.add("font-large");localStorage.setItem("ri_font",f);toggleMenu();}
+var langs={en:{search:"🔍 Search chats...",onlyRI:"Only numbers on RI can be messaged.",settings:"Settings ⚙️",profile:"My Profile",logout:"🚪 Logout",chats:"Chats",games:"Games",business:"Business"},ur:{search:"🔍 چیٹس تلاش کریں...",onlyRI:"صرف وہ نمبر جو RI پر ہے اسی کو میسج جائے گا۔",settings:"سیٹنگز ⚙️",profile:"میری پروفائل",logout:"🚪 لاگ آؤٹ",chats:"چیٹس",games:"گیمز",business:"بزنس"},roman:{search:"🔍 Chats dhoondo...",onlyRI:"Sirf wo number jo RI par hai usi ko message jaye ga.",settings:"Settings ⚙️",profile:"Meri Profile",logout:"🚪 Logout",chats:"Chats",games:"Games",business:"Business"}};
+function setLang(l){localStorage.setItem("ri_lang",l);var d=langs[l];document.querySelectorAll("[data-i]").forEach(function(el){var k=el.getAttribute("data-i");if(d[k])el.innerText=d[k];});toggleMenu();}
 </script>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyAYQtP9vaVrD5crJHkjkxj-sE4eUhQ0dgc",
-  authDomain: "rizwan-intelligence.firebaseapp.com",
-  projectId: "rizwan-intelligence",
-  storageBucket: "rizwan-intelligence.firebasestorage.app",
-  messagingSenderId: "171086156695",
-  appId: "1:171086156695:web:67903e1249238d2cfb6ad2"
-};
+const firebaseConfig={apiKey:"AIzaSyAYQtP9vaVrD5crJHkjkxj-sE4eUhQ0dgc",authDomain:"rizwan-intelligence.firebaseapp.com",projectId:"rizwan-intelligence",storageBucket:"rizwan-intelligence.firebasestorage.app",messagingSenderId:"171086156695",appId:"1:171086156695:web:67903e1249238d2cfb6ad2"};
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-let currentUser = null;
-let currentChatWith = null;
-let currentChatId = null;
-
-window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha', {size:'invisible'});
+const auth=firebase.auth(); const db=firebase.firestore();
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+let currentUser=null,currentChatWith=null,currentChatId=null,tempName="",tempDP="",tempAbout="";
+window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier('recaptcha',{size:'invisible'});
 
 auth.onAuthStateChanged(function(user){
   if(user){
-    currentUser = user;
-    // Kya is ka profile pehle se bana hua hai?
+    currentUser=user;
     db.collection("users").doc(user.phoneNumber).get().then(function(doc){
       if(doc.exists){
-        document.getElementById("loginBtn").innerText = "Hi, " + doc.data().name;
-        document.getElementById("profileName").innerText = doc.data().name;
-        document.getElementById("profilePhone").innerText = user.phoneNumber;
-        closeLogin();
-        loadContacts();
+        var d=doc.data();
+        document.getElementById("profileName").innerText=d.name;
+        document.getElementById("profilePhone").innerText=user.phoneNumber;
+        document.getElementById("profileAbout").innerText=d.about||"";
+        if(d.dp){document.getElementById("myDP").innerHTML='<img src="'+d.dp+'">';}
+        closeLogin(); loadContacts();
+        if(localStorage.getItem("ri_lang")) setLang(localStorage.getItem("ri_lang"));
+        if(localStorage.getItem("ri_theme")) setTheme(localStorage.getItem("ri_theme"));
       } else {
-        // Naya user hai - pehle naam mangoo
-        openLogin();
-        document.getElementById("phoneInput").style.display = "none";
-        document.getElementById("sendOtpBtn").style.display = "none";
-        document.getElementById("otpInput").style.display = "none";
-        document.getElementById("verifyOtpBtn").style.display = "none";
-        document.getElementById("loginMsg").innerText = "Welcome! Apna naam likh kar account banao";
-        document.getElementById("profileBox").style.display = "block";
+        openLogin(); document.getElementById("step1").style.display="none"; document.getElementById("step3").style.display="block";
       }
     });
-  } else {
-    openLogin();
-  }
+  } else { openLogin(); }
 });
-
+document.getElementById("sendOtpBtn").onclick=function(){
+  var phone=document.getElementById("phoneInput").value;
+  auth.signInWithPhoneNumber(phone,window.recaptchaVerifier).then(function(r){window.confirmationResult=r;document.getElementById("step1").style.display="none";document.getElementById("step2").style.display="block";}).catch(function(e){alert(e.message);});
+};
+document.getElementById("verifyOtpBtn").onclick=function(){
+  var code=document.getElementById("otpInput").value;
+  window.confirmationResult.confirm(code).then(function(){location.reload();}).catch(function(e){alert(e.message);});
+};
+function goStep4(){tempName=document.getElementById("profileNameInput").value;if(!tempName){alert("Please write your name");return;}document.getElementById("step3").style.display="none";document.getElementById("step4").style.display="block";}
+function previewDP(input){var reader=new FileReader();reader.onload=function(e){tempDP=e.target.result;document.getElementById("dpPreview").innerHTML='<img src="'+tempDP+'">';};reader.readAsDataURL(input.files[0]);}
+function goStep5(){document.getElementById("step4").style.display="none";document.getElementById("step5").style.display="block";}
 function saveProfile(){
-  var name = document.getElementById("profileNameInput").value;
-  if(!name){ alert("Naam likho"); return; }
-  db.collection("users").doc(currentUser.phoneNumber).set({phone:currentUser.phoneNumber, name:name, time:Date.now()}).then(function(){
-    alert("Account ban gaya! Welcome " + name);
-    location.reload();
-  });
+  tempAbout=document.getElementById("aboutInput").value||"Hey there! I am using RI.";
+  db.collection("users").doc(currentUser.phoneNumber).set({phone:currentUser.phoneNumber,name:tempName,dp:tempDP,about:tempAbout,time:Date.now()}).then(function(){alert("Account Created! Welcome "+tempName);location.reload();});
 }
-
-document.getElementById("sendOtpBtn").onclick = function(){
-  var phone = document.getElementById("phoneInput").value;
-  auth.signInWithPhoneNumber(phone, window.recaptchaVerifier).then(function(result){
-    window.confirmationResult = result;
-    document.getElementById("loginMsg").innerText = "OTP bhej diya!";
-    document.getElementById("otpInput").style.display = "block";
-    document.getElementById("verifyOtpBtn").style.display = "block";
-  }).catch(function(e){ alert(e.message); });
-};
-document.getElementById("verifyOtpBtn").onclick = function(){
-  var code = document.getElementById("otpInput").value;
-  window.confirmationResult.confirm(code).then(function(){ location.reload(); }).catch(function(e){ alert(e.message); });
-};
-function logoutPhone(){ auth.signOut().then(function(){ location.reload(); }); }
-
-// 3. CONTACT CHECK - RI PAR HAI YA NAHI
+function logoutPhone(){auth.signOut().then(function(){location.reload();});}
 function addContact(){
-  if(!currentUser){ alert("Pehle Login karo!"); openLogin(); return; }
-  var name = document.getElementById("newContactName").value;
-  var phone = document.getElementById("newContactPhone").value;
-  if(!name || !phone){ alert("Naam aur number dono likho"); return; }
-  // Pehle check karo ye number RI par hai ya nahi
+  if(!currentUser){openLogin();return;}
+  var name=document.getElementById("newContactName").value;var phone=document.getElementById("newContactPhone").value;
+  if(!name||!phone){alert("Write Name and Number");return;}
   db.collection("users").doc(phone).get().then(function(doc){
-    if(!doc.exists){
-      alert("Ye number RI par nahi hai! Us ko pehle RI par account banana hoga, tab hi message jaye ga.");
-      return;
-    }
-    db.collection("contacts").add({owner:currentUser.phoneNumber, name:name, phone:phone, time:Date.now()}).then(function(){
-      document.getElementById("newContactName").value = "";
-      document.getElementById("newContactPhone").value = "";
-      alert("Contact save ho gaya! Ab is ko message kar sakte ho.");
-    });
+    if(!doc.exists){alert("This number is NOT on RI! Us ka pehle RI par account hona chahiye.");return;}
+    db.collection("contacts").add({owner:currentUser.phoneNumber,name:name,phone:phone,time:Date.now()}).then(function(){document.getElementById("newContactName").value="";document.getElementById("newContactPhone").value="";alert("Contact Saved!");});
   });
 }
 function loadContacts(){
   db.collection("contacts").where("owner","==",currentUser.phoneNumber).onSnapshot(function(snap){
-    var html = "";
-    snap.forEach(function(doc){
-      var c = doc.data();
-      html += '<div class="chat" onclick="openChat(\''+c.phone+'\',\''+c.name+'\')"><div class="dp">'+c.name.charAt(0)+'</div><div class="msg"><b>'+c.name+'</b><p>'+c.phone+'</p></div><div class="time">›</div></div>';
-    });
-    if(html==="") html = "<p style='text-align:center;color:#888;padding:20px;'>Koi contact nahi. Upar se number save karo.</p>";
-    document.getElementById("contactList").innerHTML = html;
+    var html="";snap.forEach(function(doc){var c=doc.data();html+='<div class="chat" onclick="openChat(\''+c.phone+'\',\''+c.name+'\')"><div class="dp">'+c.name.charAt(0)+'</div><div class="msg"><b>'+c.name+'</b><p>'+c.phone+'</p></div><div class="time">›</div></div>';});
+    if(html==="")html="<p style='text-align:center;color:#888;padding:20px;'>No contacts yet. Add a number above.</p>";
+    document.getElementById("contactList").innerHTML=html;
   });
 }
-function getChatId(a,b){ return [a,b].sort().join("_"); }
+function getChatId(a,b){return [a,b].sort().join("_");}
 function openChat(phone,name){
-  currentChatWith = phone;
-  currentChatId = getChatId(currentUser.phoneNumber, phone);
-  document.getElementById("contactsView").style.display = "none";
-  document.getElementById("chatWindow").style.display = "block";
-  document.getElementById("chatWithName").innerText = name + " - " + phone;
+  currentChatWith=phone;currentChatId=getChatId(currentUser.phoneNumber,phone);
+  document.getElementById("contactsView").style.display="none";document.getElementById("chatWindow").style.display="block";
+  document.getElementById("chatWithName").innerText=name;document.getElementById("callName").innerText=name;
+  db.collection("users").doc(phone).get().then(function(doc){if(doc.exists&&doc.data().dp){document.getElementById("chatDP").innerHTML='<img src="'+doc.data().dp+'">';document.getElementById("callDP").innerHTML='<img src="'+doc.data().dp+'">';}});
   db.collection("privateMessages").where("chatId","==",currentChatId).orderBy("time","asc").onSnapshot(function(snap){
-    var html = "";
-    snap.forEach(function(doc){
-      var m = doc.data();
-      var isMe = m.sender === currentUser.phoneNumber;
-      html += '<div class="msg-bubble '+(isMe?'me':'')+'">'+m.text+'<br><small>'+new Date(m.time).toLocaleTimeString()+'</small></div>';
-    });
-    if(html==="") html = "<p style='text-align:center;color:#888;'>Koi message nahi, pehla message bhejo!</p>";
-    document.getElementById("chatList").innerHTML = html;
+    var html="";snap.forEach(function(doc){var m=doc.data();var isMe=m.sender===currentUser.phoneNumber;html+='<div class="msg-bubble '+(isMe?'me':'')+'">'+m.text+'<br><small>'+new Date(m.time).toLocaleTimeString()+'</small></div>';});
+    if(html==="")html="<p style='text-align:center;color:#888;'>No messages yet, send first message!</p>";
+    document.getElementById("chatList").innerHTML=html;
   });
 }
-function backToContacts(){
-  document.getElementById("chatWindow").style.display = "none";
-  document.getElementById("contactsView").style.display = "block";
-}
+function backToContacts(){document.getElementById("chatWindow").style.display="none";document.getElementById("contactsView").style.display="block";}
 function sendMsg(){
-  if(!currentUser){ alert("Pehle Login karo!"); openLogin(); return; }
-  if(!currentChatId){ alert("Pehle kisi contact par dabao"); return; }
-  var txt = document.getElementById("chatInput").value;
-  if(!txt) return;
-  // Sirf usi ek number ko jaye ga, chatId me sirf 2 number hain
-  db.collection("privateMessages").add({chatId:currentChatId, sender:currentUser.phoneNumber, receiver:currentChatWith, text:txt, time:Date.now()}).then(function(){
-    document.getElementById("chatInput").value = "";
-  });
+  if(!currentChatId){alert("Select a contact first");return;}
+  var txt=document.getElementById("chatInput").value;if(!txt)return;
+  db.collection("privateMessages").add({chatId:currentChatId,sender:currentUser.phoneNumber,receiver:currentChatWith,text:txt,time:Date.now()}).then(function(){document.getElementById("chatInput").value="";});
 }
+// VOICE CALL
+let callTimerInt=null,callSec=0;
+function startVoiceCall(){document.getElementById("callBox").style.display="block";document.getElementById("callStatus").innerText="Calling...";callSec=0;callTimerInt=setInterval(function(){callSec++;var m=Math.floor(callSec/60),s=callSec%60;document.getElementById("callTimer").innerText=(m<10?"0"+m:m)+":"+(s<10?"0"+s:s);if(callSec===3)document.getElementById("callStatus").innerText="Connected - Voice Call";},1000);}
+function endCall(){clearInterval(callTimerInt);document.getElementById("callBox").style.display="none";}
 </script>
 </body>
 </html>
